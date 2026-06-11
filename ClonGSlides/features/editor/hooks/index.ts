@@ -1,0 +1,2 @@
+// Editor hooks barrel
+export {};
