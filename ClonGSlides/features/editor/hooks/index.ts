@@ -1,2 +1,1 @@
-// Editor hooks barrel
-export {};
+export { useAutoSave } from './useAutoSave';

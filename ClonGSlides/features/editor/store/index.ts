@@ -1,2 +1,2 @@
-// Editor store barrel
-export {};
+export { useEditorStore } from './editorStore';
+export type { EditorStore, EditorState, EditorActions, SaveStatus } from './editorStore';
