@@ -2,11 +2,13 @@
 
 import { useState } from 'react';
 import { DeckCard, CreateDeckModal } from '@/features/decks/components';
+import { GenerateDeckModal } from '@/features/ai/components';
 import { useDecks } from '@/features/decks/hooks';
 
 export default function DeckListPage() {
   const { decks, loading, error, refresh, deleteDeck } = useDecks();
   const [showCreateModal, setShowCreateModal] = useState(false);
+  const [showGenerateModal, setShowGenerateModal] = useState(false);
 
   return (
     <div className="min-h-screen bg-gray-950 text-gray-100">
@@ -38,12 +40,11 @@ export default function DeckListPage() {
           </div>
 
           <div className="flex items-center gap-3">
-            {/* "Generate with AI" — placeholder for PR-5 */}
+            {/* "Generate with AI" */}
             <button
               type="button"
-              disabled
-              title="AI generation coming soon"
-              className="flex items-center gap-2 rounded-lg border border-gray-700 px-3.5 py-2 text-sm font-medium text-gray-500 cursor-not-allowed select-none"
+              onClick={() => setShowGenerateModal(true)}
+              className="flex items-center gap-2 rounded-lg border border-violet-700 px-3.5 py-2 text-sm font-medium text-violet-300 hover:border-violet-500 hover:bg-violet-950/50 hover:text-violet-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 transition-colors"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -182,6 +183,11 @@ export default function DeckListPage() {
             refresh();
           }}
         />
+      )}
+
+      {/* Generate with AI modal */}
+      {showGenerateModal && (
+        <GenerateDeckModal onClose={() => setShowGenerateModal(false)} />
       )}
     </div>
   );
