@@ -1,2 +1,1 @@
-// Editor elements barrel
-export {};
+export { registerElement, getElementEntry } from './registry';
