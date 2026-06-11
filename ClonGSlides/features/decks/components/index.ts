@@ -1,2 +1,2 @@
-// Deck components barrel
-export {};
+export { DeckCard } from './DeckCard';
+export { CreateDeckModal } from './CreateDeckModal';
