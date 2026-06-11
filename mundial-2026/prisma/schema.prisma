@@ -8,13 +8,14 @@ datasource db {
 }
 
 model User {
-  id           String       @id @default(cuid())
-  name         String
-  email        String       @unique
-  password     String
-  role         Role         @default(USER)
-  predicciones Prediccion[]
-  createdAt    DateTime     @default(now())
+  id               String             @id @default(cuid())
+  name             String
+  email            String             @unique
+  password         String
+  role             Role               @default(USER)
+  predicciones     Prediccion[]
+  codigosUsados    CodigoInvitacion[]
+  createdAt        DateTime           @default(now())
 }
 
 model Partido {
@@ -31,23 +32,28 @@ model Partido {
 }
 
 model Prediccion {
-  id          String  @id @default(cuid())
+  id          String   @id @default(cuid())
   userId      String
   partidoId   String
   golesLocal  Int
   golesVisita Int
   puntos      Int?
-  user        User    @relation(fields: [userId], references: [id])
-  partido     Partido @relation(fields: [partidoId], references: [id])
+  createdAt   DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id])
+  partido     Partido  @relation(fields: [partidoId], references: [id])
 
   @@unique([userId, partidoId])
+  @@index([partidoId])
 }
 
 model CodigoInvitacion {
-  id        String   @id @default(cuid())
-  codigo    String   @unique
-  usado     Boolean  @default(false)
-  createdAt DateTime @default(now())
+  id        String    @id @default(cuid())
+  codigo    String    @unique
+  usado     Boolean   @default(false)
+  usadoAt   DateTime?
+  usadoPor  User?     @relation(fields: [usadoPorId], references: [id])
+  usadoPorId String?
+  createdAt DateTime  @default(now())
 }
 
 enum Role {
@@ -58,4 +64,5 @@ enum Role {
 enum EstadoPartido {
   PENDIENTE
   FINALIZADO
+  CANCELADO
 }
