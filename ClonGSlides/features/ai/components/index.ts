@@ -1,2 +1,2 @@
 // AI components barrel
-export {};
+export { GenerateDeckModal } from './GenerateDeckModal';
