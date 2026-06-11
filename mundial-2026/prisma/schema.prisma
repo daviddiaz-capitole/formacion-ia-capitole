@@ -1,0 +1,61 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String       @id @default(cuid())
+  name         String
+  email        String       @unique
+  password     String
+  role         Role         @default(USER)
+  predicciones Prediccion[]
+  createdAt    DateTime     @default(now())
+}
+
+model Partido {
+  id           String        @id @default(cuid())
+  externalId   String        @unique
+  equipoLocal  String
+  equipoVisita String
+  fase         String
+  fechaHora    DateTime
+  golesLocal   Int?
+  golesVisita  Int?
+  estado       EstadoPartido @default(PENDIENTE)
+  predicciones Prediccion[]
+}
+
+model Prediccion {
+  id          String  @id @default(cuid())
+  userId      String
+  partidoId   String
+  golesLocal  Int
+  golesVisita Int
+  puntos      Int?
+  user        User    @relation(fields: [userId], references: [id])
+  partido     Partido @relation(fields: [partidoId], references: [id])
+
+  @@unique([userId, partidoId])
+}
+
+model CodigoInvitacion {
+  id        String   @id @default(cuid())
+  codigo    String   @unique
+  usado     Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum EstadoPartido {
+  PENDIENTE
+  FINALIZADO
+}
